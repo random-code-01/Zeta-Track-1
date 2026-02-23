@@ -1,0 +1,30 @@
+{
+  "users": [
+    {
+      "name": "Nirmith M R",
+      "email": "123@jfg.com",
+      "gender": "Male",
+      "skills": [
+        "C"
+      ],
+      "id": "9650"
+    },
+    {
+      "name": "Sargam",
+      "email": "srg@gmail.com",
+      "gender": "Female",
+      "skills": [],
+      "id": "75bb"
+    },
+    {
+      "name": "jhhv",
+      "email": "ckjbv",
+      "gender": "Male",
+      "skills": [
+        "Python",
+        "Cpp"
+      ],
+      "id": "17f1"
+    }
+  ]
+}

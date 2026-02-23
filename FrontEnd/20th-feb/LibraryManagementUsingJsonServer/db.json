@@ -1,0 +1,22 @@
+{
+  "books": [
+    {
+      "id": "1",
+      "title": "Clean Code",
+      "author": "Robert Martin",
+      "available": true
+    },
+    {
+      "id": "2",
+      "title": "JS The Good Parts",
+      "author": "Douglas Crockford",
+      "available": true
+    },
+    {
+      "id": "92b8",
+      "title": "Physics",
+      "author": "NCERT",
+      "available": true
+    }
+  ]
+}

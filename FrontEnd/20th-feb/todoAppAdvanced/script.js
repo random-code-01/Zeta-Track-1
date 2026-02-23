@@ -6,15 +6,15 @@ const taskList = document.getElementById('taskList');
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 let currentFilter = "all";
 
-function saveTasks(){
+function saveTasks() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
-addButton.addEventListener("click", ()=>{
+addButton.addEventListener("click", () => {
     const text = taskInput.value.trim();
     const dueDate = dueDateInput.value;
 
-    if(!text){
+    if (!text) {
         alert("Task cannot be empty.");
         return;
     }
@@ -27,62 +27,62 @@ addButton.addEventListener("click", ()=>{
     });
 
     taskInput.textContent = "";
-    dueDateInput.textContent="";
+    dueDateInput.textContent = "";
 
     saveTasks();
     renderTasks();
 });
 
-function editTask(id){
+function editTask(id) {
     const newText = prompt("Edit Task: ");
-    if(!newText) return;
+    if (!newText) return;
 
-    const task = tasks.find(t => t.id===id);
+    const task = tasks.find(t => t.id === id);
     task.text = newText;
 
     saveTasks();
     renderTasks();
 }
 
-function deleteTask(id){
-    tasks = tasks.filter(t=>t.id!==id);
+function deleteTask(id) {
+    tasks = tasks.filter(t => t.id !== id);
     saveTasks();
     renderTasks();
 }
 
-function toggleComplete(id){
-    const task = tasks.find(t=>t.id===id);
+function toggleComplete(id) {
+    const task = tasks.find(t => t.id === id);
     task.completed = !task.completed;
     saveTasks();
     renderTasks();
 }
 
-function setFilter(filter){
+function setFilter(filter) {
     currentFilter = filter;
     renderTasks();
 }
 
-function renderTasks(){
-    taskList.innerHTML="";
+function renderTasks() {
+    taskList.innerHTML = "";
 
     let filteredTasks = tasks;
 
-    if(currentFilter === 'completed'){
-        filteredTasks = tasks.filter(t=>t.completed);
-    }else if(currentFilter === "pending"){
-        filteredTasks = tasks.filter(t=> ! t.completed)
+    if (currentFilter === 'completed') {
+        filteredTasks = tasks.filter(t => t.completed);
+    } else if (currentFilter === "pending") {
+        filteredTasks = tasks.filter(t => !t.completed)
     }
 
-    filteredTasks.forEach(task =>{
+    filteredTasks.forEach(task => {
         const li = document.createElement("li");
         li.draggable = true;
         li.dataset.id = task.id;
 
-        if(task.completed){
+        if (task.completed) {
             li.classList.add("completed");
         }
 
-        li.innerHTML=`
+        li.innerHTML = `
         ${task.text}
         <small>${task.dueDate || "No Date"}</small>
         <button onclick="toggleComplete(${task.id})">✅</button>
@@ -96,27 +96,27 @@ function renderTasks(){
     enableDragDrop();
 }
 
-function enableDragDrop(){
+function enableDragDrop() {
     const items = document.querySelectorAll("#taskList li");
-    
-    items.forEach(item=>{
-        item.addEventListener("dragstart", ()=>{
+
+    items.forEach(item => {
+        item.addEventListener("dragstart", () => {
             item.classList.add("dragging");
         });
-        item.addEventListener("dragstop", ()=>{
+        item.addEventListener("dragstop", () => {
             item.classList.remove("dragging");
         });
 
     });
 
-    taskList.addEventListener("dragover", event=>{
+    taskList.addEventListener("dragover", event => {
         event.preventDefault();
         const dragging = document.querySelector(".dragging");
         const afterElement = getDragAfterElement(taskList, event.clientY);
 
-        if(afterElement == null){
+        if (afterElement == null) {
             taskList.appendChild(dragging);
-        }else{
+        } else {
             taskList.insertBefore(dragging, afterElement);
         }
     });

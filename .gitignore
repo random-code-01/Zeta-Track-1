@@ -2,6 +2,7 @@
 *.class
 
 .gitignore
+node_modules
 .idea
 
 # Log file
